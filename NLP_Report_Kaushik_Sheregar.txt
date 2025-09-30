@@ -1,0 +1,147 @@
+NLP Text Classification Projects
+
+Student: Kaushik Sheregar 
+Course: BCA 
+Roll No: 2301201136 
+
+Projects Covered: 1. Spam Message Detector 2. Product Review Sentiment
+Classifier
+
+------------------------------------------------------------------------
+
+1.  Overview This document summarizes two natural language processing
+    (NLP) projects centered on supervised text classification. Both
+    tasks involve building machine learning models to categorize
+    free-form text into distinct labels:
+
+2.  Spam Message Detector – Identify whether an SMS is spam or a
+    legitimate message (ham).
+
+3.  Product Review Sentiment Classifier – Predict whether a customer
+    review is positive, neutral, or negative.
+
+The aim was to illustrate the full pipeline of cleaning text data,
+preprocessing, feature engineering, model development, and performance
+evaluation.
+
+------------------------------------------------------------------------
+
+2.  Datasets
+
+Spam Detection - Source: SMS Spam Collection from the UCI repository. -
+Size: roughly 5,500 short messages labeled as spam or ham. -
+Distribution: about 13% spam and 87% ham.
+
+Review Sentiment - Source: Public Amazon/Flipkart review datasets on
+Kaggle. - Original labels were numeric ratings (1–5). - Ratings were
+remapped into three sentiment classes: - Negative: ratings 1–2 -
+Neutral: rating 3 - Positive: ratings 4–5 - The dataset included several
+thousand reviews with varied class ratios.
+
+------------------------------------------------------------------------
+
+3.  Text Preprocessing Identical steps were applied to both tasks to
+    prepare the text for modeling:
+
+-   Converted all text to lowercase.
+-   Removed URLs, punctuation, and other non-alphanumeric symbols using
+    regular expressions.
+-   Tokenized text into individual words with NLTK’s tokenizer.
+-   Filtered out common English stopwords.
+-   Lemmatized tokens to their root forms using WordNet.
+-   Produced a clean string representation for each message or review.
+
+------------------------------------------------------------------------
+
+4.  Feature Engineering Documents were converted to numerical features
+    with TF-IDF (Term Frequency–Inverse Document Frequency):
+
+-   Represented word frequency while adjusting for rarity across the
+    dataset.
+-   Used unigrams and bigrams, with a vocabulary size capped at
+    5,000–10,000 terms.
+-   Created a sparse matrix compatible with linear classification
+    models.
+
+------------------------------------------------------------------------
+
+5.  Model Development Two linear algorithms were trained for each
+    project:
+
+  -----------------------------------------------------------------------
+  Project                    Models Used
+  -------------------------- --------------------------------------------
+  Spam Detection             Multinomial Naive Bayes, Logistic Regression
+
+  Product Review Sentiment   Logistic Regression, Linear Support Vector
+                             Machine
+  -----------------------------------------------------------------------
+
+Training used 80% of the data with 20% held out for testing. Logistic
+Regression utilized the liblinear solver with default regularization.
+Linear SVM was chosen for its strength on high-dimensional sparse data.
+
+------------------------------------------------------------------------
+
+6.  Evaluation Performance was assessed using:
+
+-   Classification report with precision, recall, and F1-score per class
+-   Macro-averaged F1 for class balance considerations
+-   Confusion matrix for detailed prediction analysis
+-   ROC curve and AUC (for the binary spam task)
+-   Class-wise accuracy bar chart (for the multi-class review task)
+
+------------------------------------------------------------------------
+
+7.  Results
+
+Spam Message Detector Model | Accuracy | Macro F1 | Notes ——————– | ——–
+| ——– | ———————————- Naive Bayes | ~97–98% | ~0.96 | Strong baseline,
+very efficient Logistic Regression | ~98–99% | ~0.97 | Slightly better
+precision/recall
+
+Both models distinguished spam from ham with near-perfect accuracy.
+Logistic Regression achieved an AUC above 0.99, confirming excellent
+separation.
+
+Product Review Sentiment Classifier Model | Accuracy | Macro F1 |
+Observations ——————– | ——– | ——– | ————————————– Logistic Regression |
+~80–82% | ~0.79 | Balanced performance across classes Linear SVM |
+~81–83% | ~0.80 | Slightly better macro F1
+
+Positive reviews were easiest to classify due to distinctive wording.
+Neutral reviews were most challenging because their language overlaps
+with both extremes.
+
+------------------------------------------------------------------------
+
+8.  Key Insights
+
+-   TF-IDF remains a robust and straightforward representation for short
+    text tasks.
+-   Linear models handle sparse text features effectively and train
+    quickly.
+-   Class imbalance (e.g., fewer spam or neutral samples) impacts macro
+    F1 more than overall accuracy. Adjustments such as class weighting
+    or oversampling could improve results.
+-   Future improvements could involve using pre-trained embeddings like
+    Word2Vec or BERT and more extensive hyperparameter tuning.
+
+------------------------------------------------------------------------
+
+9.  Conclusion These projects illustrate a complete NLP classification
+    workflow:
+10. Data collection and cleaning
+11. TF-IDF feature representation
+12. Model training and evaluation
+
+Both tasks achieved strong predictive performance: near-perfect spam
+detection and competitive three-class sentiment classification despite
+imbalance. The methods presented can be applied to a wide variety of
+text classification problems.
+
+------------------------------------------------------------------------
+
+References - UCI Machine Learning Repository – SMS Spam Collection -
+Kaggle – Amazon/Flipkart Product Reviews datasets - Scikit-learn and
+NLTK documentation
